@@ -739,7 +739,7 @@ async function respondImage(
             return res
               .status(500)
               .header('Content-Type', 'text/plain')
-              .send(err);
+              .send('Render error');
           }
           return;
         }
