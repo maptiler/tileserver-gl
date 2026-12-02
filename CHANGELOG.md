@@ -2,7 +2,7 @@
 
 ## master
 ### ✨ Features and improvements
-- chore(docker): slim down runtime image to reduce CVEs ([#XXXX](https://github.com/maptiler/tileserver-gl/pull/XXXX)) (by [fabiuk](https://github.com/fabiuk))
+- chore(docker): slim down runtime image to reduce CVEs ([#2385](https://github.com/maptiler/tileserver-gl/pull/2385)) (by [fabiuk](https://github.com/fabiuk))
 
 
 ### 🐞 Bug fixes
