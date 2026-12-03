@@ -72,7 +72,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
       libpng16-16t64 \
       libopengl0 \
       libcurl4 \
-      librsvg2-dev \
+      librsvg2-2 \
       libpango-1.0-0 \
       libjemalloc2 && \
     mkdir -p /etc/apt/keyrings && \
@@ -80,13 +80,14 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
     echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list && \
     apt-get update && \
     apt-get install -y --no-install-recommends --no-install-suggests nodejs && \
-    npm i -g npm@latest && \
     # Create appropriate symlinks if needed
     ln -sf "$(find /usr -name "libjemalloc.so*" | head -n 1)" /usr/lib/libjemalloc.so && \
     apt-get -y remove curl gnupg && \
     apt-get -y --purge autoremove && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    # npm and corepack are not needed at runtime
+    rm -rf /var/lib/apt/lists/* \
+           /usr/lib/node_modules/npm /usr/lib/node_modules/corepack
 
 RUN mkdir -p /home/node/.aws && \
     chown -R node:node /home/node
@@ -99,7 +100,10 @@ ENV \
     MALLOC_CONF="background_thread:true,metadata_thp:auto,dirty_decay_ms:5000,muzzy_decay_ms:5000"
 
 COPY --from=builder /usr/src/app /usr/src/app
-COPY . /usr/src/app
+# copy only files/folders needed at runtime
+COPY docker-entrypoint.sh /usr/src/app/
+COPY public/ /usr/src/app/public/
+COPY src/ /usr/src/app/src/
 
 RUN mkdir -p /data && chown node:node /data
 VOLUME /data
