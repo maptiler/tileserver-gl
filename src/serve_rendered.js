@@ -37,6 +37,7 @@ import {
   readFile,
   parseOptionalBoolean,
   resolveSparse,
+  callOnce,
 } from './utils.js';
 import { openPMtiles, getPMtilesInfo } from './pmtiles_adapter.js';
 import { renderOverlay, renderWatermark, renderAttribution } from './render.js';
@@ -1410,14 +1411,7 @@ export const serve_rendered = {
             // MapLibre Native waits indefinitely for a resource whose callback
             // never fires, wedging the renderer at 0% CPU until the render timeout
             // recycles it. Guarantee exactly one call on every path, including throws.
-            let settled = false;
-            const respond = (err, response) => {
-              if (settled) {
-                return;
-              }
-              settled = true;
-              callback(err, response);
-            };
+            const respond = callOnce(callback);
 
             try {
               const protocol = req.url.split(':')[0];
