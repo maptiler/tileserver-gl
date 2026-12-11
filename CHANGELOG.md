@@ -7,6 +7,14 @@
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
 
+## 5.8.0-pre.0
+### ✨ Features and improvements
+
+### 🐞 Bug fixes
+
+- fix(render): call the sparse-tile callback with no arguments so overzoom works ([#2387](https://github.com/maptiler/tileserver-gl/pull/2387)) (by [ofri-peretz](https://github.com/ofri-peretz))
+- fix(render): send a fixed body on render errors ([#2384](https://github.com/maptiler/tileserver-gl/pull/2384)) (by [ofri-peretz](https://github.com/ofri-peretz))
+
 ## 5.7.0
 ### ✨ Features and improvements
 - feat: add opt-in Prometheus metrics endpoint ([#2211](https://github.com/maptiler/tileserver-gl/pull/2211)) (by [navidnabavi](https://github.com/navidnabavi))
