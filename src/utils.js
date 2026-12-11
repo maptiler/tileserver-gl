@@ -717,3 +717,22 @@ export function parseOptionalBoolean(value) {
 export function resolveSparse({ perSource, globalOption, metadata, isVector }) {
   return perSource ?? globalOption ?? metadata ?? !isVector;
 }
+
+/**
+ * Wraps a callback so only the first call goes through, forwarding its
+ * arguments exactly as given. maplibre-native treats a call with no
+ * arguments as "no content, overzoom" and rejects `(undefined, undefined)`,
+ * so the arity must not be padded.
+ * @param {(...args: unknown[]) => void} callback - The callback to guard.
+ * @returns {(...args: unknown[]) => void} A function that calls `callback` at most once.
+ */
+export function callOnce(callback) {
+  let settled = false;
+  return (...args) => {
+    if (settled) {
+      return;
+    }
+    settled = true;
+    callback(...args);
+  };
+}
