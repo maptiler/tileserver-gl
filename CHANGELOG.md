@@ -7,6 +7,11 @@
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
 
+## 5.8.0
+### ✨ Features and improvements
+
+### 🐞 Bug fixes
+
 ## 5.8.0-pre.0
 ### ✨ Features and improvements
 
