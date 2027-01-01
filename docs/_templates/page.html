@@ -1,0 +1,14 @@
+{# Adds a menu to the top of each page. custom.css shows it only on narrow screens. #}
+{%- extends "!page.html" %}
+{% block body %}
+  <nav class="page-menu" aria-label="Page menu">
+    {%- if display_toc and pagename != root_doc %}
+    <details>
+      <summary>On this page</summary>
+      {{ toc }}
+    </details>
+    {%- endif %}
+    <a class="page-menu-search" href="{{ pathto('search') }}">Search</a>
+  </nav>
+  {{ super() }}
+{% endblock %}

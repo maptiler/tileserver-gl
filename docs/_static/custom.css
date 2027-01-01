@@ -1,5 +1,9 @@
-/* On narrow screens, put the sidebar below the page content. */
-@media (max-width: 700px) {
+nav.page-menu {
+  display: none;
+}
+
+/* On narrow screens, put the sidebar below the page content and show the page menu. */
+@media screen and (max-width: 700px) {
   div.document {
     flex-direction: column;
   }
@@ -21,5 +25,59 @@
     float: none;
     width: auto;
     margin: 0;
+  }
+
+  nav.page-menu {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 -20px;
+    background-color: #1c4e63;
+    color: #ffffff;
+  }
+
+  nav.page-menu details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  nav.page-menu summary,
+  nav.page-menu a {
+    padding: 12px 10px;
+    line-height: 20px;
+  }
+
+  nav.page-menu summary {
+    cursor: pointer;
+  }
+
+  nav.page-menu a,
+  nav.page-menu a:visited {
+    display: block;
+    color: #98dbcc;
+  }
+
+  nav.page-menu :focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+  }
+
+  nav.page-menu ul {
+    margin: 0;
+    padding: 0 0 0 16px;
+    list-style: none;
+  }
+
+  nav.page-menu li {
+    text-align: left;
+  }
+
+  nav.page-menu li a {
+    padding: 8px 10px;
+  }
+
+  nav.page-menu code {
+    background: none;
+    color: inherit;
+    font-size: 14px;
   }
 }
