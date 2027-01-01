@@ -1,0 +1,25 @@
+/* On narrow screens, put the sidebar below the page content. */
+@media (max-width: 700px) {
+  div.document {
+    flex-direction: column;
+  }
+
+  div.bodywrapper {
+    margin: 0;
+  }
+
+  div.body {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  div.body span.pre {
+    white-space: normal;
+  }
+
+  div.sphinxsidebar {
+    float: none;
+    width: auto;
+    margin: 0;
+  }
+}
