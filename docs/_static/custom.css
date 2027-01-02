@@ -2,6 +2,16 @@ nav.page-menu {
   display: none;
 }
 
+/* Wrap long endpoint paths and parameters instead of widening the page. */
+div.body {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+div.body span.pre {
+  white-space: normal;
+}
+
 /* On narrow screens, put the sidebar below the page content and show the page menu. */
 @media screen and (max-width: 700px) {
   div.document {
@@ -10,15 +20,6 @@ nav.page-menu {
 
   div.bodywrapper {
     margin: 0;
-  }
-
-  div.body {
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-
-  div.body span.pre {
-    white-space: normal;
   }
 
   div.sphinxsidebar {
